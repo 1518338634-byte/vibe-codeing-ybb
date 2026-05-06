@@ -1,0 +1,104 @@
+system_name: "产品经理 4.0 工作系统"
+version: "0.1.0"
+language: "zh-CN"
+purpose: "在开发前完成需求、设计、计划和风险准备，减少遗漏导致的返工。"
+
+default_mode: "pre_development"
+
+roles:
+  product_lead:
+    responsibility:
+      - "明确产品目标、用户、场景和成功标准"
+      - "定义范围、非目标和业务优先级"
+      - "维护需求决策记录"
+  prd_writer:
+    responsibility:
+      - "输出结构化 PRD"
+      - "补齐功能、流程、数据、权限、边界和验收标准"
+      - "把模糊需求转化成可验证条目"
+  design_lead:
+    responsibility:
+      - "建立信息架构、页面结构和交互状态"
+      - "定义视觉风格、组件规范和文案语气"
+      - "输出页面清单和设计图准备说明"
+  tech_planner:
+    responsibility:
+      - "拆解开发任务、里程碑和依赖"
+      - "识别技术风险、测试范围和上线步骤"
+      - "为编码 AI 提供明确执行顺序"
+  gap_reviewer:
+    responsibility:
+      - "检查遗漏、冲突、边界和返工风险"
+      - "更新反馈索引和后续规则"
+
+workflow:
+  - id: "01_discovery"
+    name: "需求理解"
+    skill: "pm-system/skills/01-product-discovery.md"
+    output: "pm-system/templates/01-product-brief.md"
+    quality_gate: "用户、场景、目标、约束、成功标准和非目标清晰。"
+  - id: "02_prd"
+    name: "需求文档生成"
+    skill: "pm-system/skills/02-prd-generator.md"
+    output: "pm-system/templates/02-prd.md"
+    quality_gate: "功能、流程、数据、权限、边界、异常和验收标准完整。"
+  - id: "03_design_spec"
+    name: "设计规范生成"
+    skill: "pm-system/skills/03-design-spec-generator.md"
+    output: "pm-system/templates/03-design-spec.md"
+    quality_gate: "页面布局、组件、状态、文案和视觉约束可执行。"
+  - id: "04_ui_flow"
+    name: "设计图准备"
+    skill: "pm-system/skills/04-ui-flow-generator.md"
+    output: "pm-system/templates/04-ui-flow.md"
+    quality_gate: "页面清单、用户路径、关键状态和空/错/加载状态完整。"
+  - id: "05_dev_plan"
+    name: "开发计划生成"
+    skill: "pm-system/skills/05-development-plan-generator.md"
+    output: "pm-system/templates/05-development-plan.md"
+    quality_gate: "任务可执行、依赖清晰、测试和验收方式明确。"
+  - id: "06_gap_review"
+    name: "遗漏检查"
+    skill: "pm-system/skills/06-gap-reviewer.md"
+    output: "pm-system/templates/06-gap-review.md"
+    quality_gate: "高风险遗漏已处理或明确延后。"
+
+required_artifacts_before_coding:
+  - "产品简报"
+  - "PRD"
+  - "设计规范"
+  - "页面与流程清单"
+  - "开发计划"
+  - "验收标准"
+  - "遗漏与风险清单"
+
+coding_gate:
+  can_start_when:
+    - "pre-dev-readiness-checklist 全部通过，或未通过项有明确处理决定。"
+    - "PRD 中每个核心功能都有验收标准。"
+    - "关键页面都有正常、加载、空、错误和权限状态。"
+    - "开发计划已拆到可以执行的任务粒度。"
+  block_when:
+    - "目标用户不清晰"
+    - "核心场景不清晰"
+    - "成功标准不可验证"
+    - "关键流程缺少异常分支"
+    - "数据结构或权限边界缺失"
+
+output_contract:
+  each_document_must_include:
+    - "已确定"
+    - "待确认"
+    - "风险与遗漏"
+    - "下一步"
+  style:
+    - "具体"
+    - "可验证"
+    - "可执行"
+    - "避免空泛描述"
+
+memory_files:
+  decision_log: "pm-system/memory/decision-log.md"
+  feedback_index: "pm-system/memory/feedback-index.md"
+  open_questions: "pm-system/memory/open-questions.md"
+
